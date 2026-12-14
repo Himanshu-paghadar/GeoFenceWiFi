@@ -23,7 +23,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 
-class GeofenceHelper private constructor(
+class GeofenceHelper(
     private val context: Context,
     private val geofencingClient: GeofencingClient
 ) {
@@ -49,7 +49,10 @@ class GeofenceHelper private constructor(
 
         fun getInstance(context: Context): GeofenceHelper {
             return instance ?: synchronized(this) {
-                instance ?: GeofenceHelper(context.applicationContext).also { instance = it }
+                instance ?: GeofenceHelper(
+                    context.applicationContext,
+                    LocationServices.getGeofencingClient(context.applicationContext)
+                ).also { instance = it }
             }
         }
 
@@ -71,10 +74,7 @@ class GeofenceHelper private constructor(
             getInstance(context).stopAllGeofences()
         }
 
-        private constructor(context: Context) : this(
-            context,
-            LocationServices.getGeofencingClient(context.applicationContext)
-        )
+
     }
 
     // Start monitoring the hardcoded home geofence
@@ -231,7 +231,6 @@ class GeofenceHelper private constructor(
             priority = LocationRequest.PRIORITY_HIGH_ACCURACY
             interval = 60000L // 1 minute
             fastestInterval = 30000L
-            smallestDisplacementMeters = 10f
         }
 
         LocationServices.getFusedLocationProviderClient(context)

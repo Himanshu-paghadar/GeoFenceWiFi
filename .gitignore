@@ -39,7 +39,6 @@ out/
 *.log
 
 # Test reports
-*.xml
 test-results/
 
 # Cache
