@@ -56,6 +56,15 @@ fi
 # Setup the classpath for the wrapper.
 CLASSPATH="$WRAPPER_JAR_PATH"
 
+# Use JAVA_HOME if available
+if [ -z "$JAVACMD" ]; then
+    if [ -n "$JAVA_HOME" ]; then
+        JAVACMD="$JAVA_HOME/bin/java"
+    else
+        JAVACMD="java"
+    fi
+fi
+
 # Execute Gradle.
 exec "$JAVACMD" $DEFAULT_JVM_OPTS $JAVA_OPTS $GRADLE_OPTS \
     -classpath "$CLASSPATH" \
