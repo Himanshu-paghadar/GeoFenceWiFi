@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">GeoFenceWiFi</string>
+    <string name="channel_name">Home Geofence Alerts</string>
+    <string name="channel_description">Notifications when you arrive home</string>
+    <string name="notification_home_title">🏠 Home Detected!</string>
+    <string name="notification_home_body">WiFi turned on automatically. Tap to open mobile data settings.</string>
+    <string name="action_wifi_settings">Mobile Data Settings</string>
+    <string name="channel_name_service">GeoFence Monitoring</string>
+    <string name="channel_description_service">Monitoring geofences in background</string>
+    <string name="start_monitoring">Start Monitoring</string>
+    <string name="stop_monitoring">Stop Monitoring</string>
+    <string name="home_location_format">Home Location: Lat %.6f, Lng %.6f, Radius %.1fm</string>
+    <string name="open_mobile_data_settings">Open Mobile Data Settings</string>
+    <string name="monitoring_status_active">Monitoring Active</string>
+    <string name="monitoring_status_inactive">Monitoring Inactive</string>
+</resources>
