@@ -20,6 +20,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 
+import com.example.geofencewifi.utils.GeofenceHelper
+
 class GeofenceBroadcastReceiver : BroadcastReceiver() {
 
     private val receiverScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -94,7 +96,7 @@ class GeofenceBroadcastReceiver : BroadcastReceiver() {
                     android.app.PendingIntent.getActivity(
                         context,
                         0,
-                        Intent(context, MainActivity::class.java)
+                        Intent(context, com.example.geofencewifi.ui.MainActivity::class.java)
                             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),
                         android.app.PendingIntent.FLAG_UPDATE_CURRENT or android.app.PendingIntent.FLAG_IMMUTABLE
                     )
